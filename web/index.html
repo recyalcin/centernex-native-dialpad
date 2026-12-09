@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Centernex Dialpad</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="vendor/jssip-3.10.0.min.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main class="phone">
+  <header class="bar">
+    <div class="brand">Centernex</div>
+    <div class="status"><span id="dot" class="dot"></span><span id="status">Starting…</span></div>
+    <div class="menu" id="menu" hidden>
+      <button id="popout" class="link" title="Open in a separate window" hidden>Pop out</button>
+      <button id="signout" class="link">Sign out</button>
+    </div>
+  </header>
+
+  <!-- Login -->
+  <section id="view-login" class="view" hidden>
+    <h1>Sign in</h1>
+    <p class="muted">Use the details your administrator gave you.</p>
+    <p id="login-account-fixed" class="account-fixed" hidden></p>
+    <form id="login-form" autocomplete="on">
+      <div id="login-account-row" class="field">
+        <label for="login-account">Account code</label>
+        <input id="login-account" name="organization" autocomplete="organization" autocapitalize="none" spellcheck="false">
+      </div>
+      <label for="login-ext">Extension</label>
+      <input id="login-ext" name="username" inputmode="numeric" autocomplete="username" required>
+      <label for="login-pass">Password</label>
+      <input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+      <label class="check"><input id="login-remember" type="checkbox" checked> Keep me signed in on this browser</label>
+      <p id="login-error" class="error" hidden></p>
+      <button type="submit" class="primary wide">Sign in</button>
+    </form>
+  </section>
+
+  <!-- Another tab/window already owns the line -->
+  <section id="view-busy" class="view center" hidden>
+    <h1>Dialpad is open elsewhere</h1>
+    <p class="muted" id="busy-text">The dialpad is already running in another tab or window of this browser. Only one can be active at a time.</p>
+    <button id="takeover" class="primary wide">Use the dialpad here</button>
+  </section>
+
+  <!-- Embedded without microphone permission -->
+  <section id="view-popup" class="view center" hidden>
+    <h1>Open the dialpad</h1>
+    <p class="muted" id="popup-text">This page cannot use your microphone inside the CRM frame, so the dialpad runs in its own small window.</p>
+    <button id="open-popup" class="primary wide">Open dialpad window</button>
+  </section>
+
+  <!-- Phone -->
+  <section id="view-phone" class="view" hidden>
+    <div id="incoming" class="incoming" hidden>
+      <div class="muted small">Incoming call</div>
+      <div id="incoming-from" class="caller"></div>
+      <div class="row">
+        <button id="answer" class="green wide">Answer</button>
+        <button id="decline" class="red wide">Decline</button>
+      </div>
+    </div>
+
+    <div id="contact" class="contact" hidden></div>
+    <div class="number-row">
+      <input id="number" class="number" inputmode="tel" autocomplete="off" placeholder="Enter a number" aria-label="Phone number">
+      <button id="backspace" class="link big" aria-label="Delete last digit">⌫</button>
+    </div>
+    <div id="call-info" class="call-info"><span id="call-state"></span> <span id="timer"></span></div>
+
+    <div class="pad" id="pad"></div>
+
+    <div class="row controls">
+      <button id="mute" disabled>Mute</button>
+      <button id="hold" disabled>Hold</button>
+    </div>
+    <div class="row">
+      <button id="call" class="green wide" disabled>Call</button>
+      <button id="hangup" class="red wide" hidden>Hang up</button>
+    </div>
+    <p class="muted small hint">Dial <b>600</b> to test your microphone (echo).</p>
+  </section>
+
+  <details class="log">
+    <summary>Diagnostics</summary>
+    <pre id="log"></pre>
+  </details>
+  <audio id="remote-audio" autoplay></audio>
+</main>
+</body>
+</html>

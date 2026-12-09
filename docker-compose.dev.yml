@@ -1,0 +1,24 @@
+# Local development override (Docker Desktop on Windows/macOS has no usable host networking).
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+# Then open http://localhost:8080 . Good for UI, login/registration and the 600 echo test;
+# real calls through Centernex need the Lightsail deployment.
+services:
+  asterisk:
+    network_mode: !reset null
+    environment:
+      ASTERISK_HTTP_BIND: 0.0.0.0
+      PUBLIC_IP: ""
+      RTP_START: "20000"
+      RTP_END: "20100"
+    # No 5060 mapping: outbound registration works through Docker NAT, and the port is
+    # often taken by other local SIP projects.
+    ports:
+      - "127.0.0.1:20000-20100:20000-20100/udp"
+
+  caddy:
+    network_mode: !reset null
+    environment:
+      DIALPAD_DOMAIN: http://localhost:8080
+      ASTERISK_WS_UPSTREAM: asterisk:8088
+    ports:
+      - "127.0.0.1:8080:8080"

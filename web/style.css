@@ -1,0 +1,51 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:#f3f5f9;color:#152033;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.phone{max-width:380px;margin:0 auto;padding:12px 14px 16px;min-height:100%;display:flex;flex-direction:column;gap:10px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:750;font-size:16px;letter-spacing:.2px}
+.status{display:flex;align-items:center;font-size:12px;color:#475467;flex:1;min-width:0}
+#status{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{display:flex;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:#98a2b3;margin-right:6px;flex:none}
+.dot.ok{background:#12b76a}.dot.bad{background:#f04438}.dot.warn{background:#f79009}
+.view{background:#fff;border:1px solid #e2e7ef;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.view.center{text-align:center}
+h1{font-size:17px;margin:0}
+.muted{color:#667085;margin:0}.small{font-size:12px}
+.error{color:#b42318;margin:0;font-size:13px}
+label{font-size:12px;color:#667085}
+label.check{display:flex;gap:6px;align-items:center;font-size:13px;color:#344054;margin:4px 0}
+input{width:100%;padding:9px 11px;border:1px solid #cfd7e3;border-radius:9px;font:inherit;background:#fff}
+input:focus{outline:2px solid #2558d955;border-color:#2558d9}
+form{display:flex;flex-direction:column;gap:6px}
+.field{display:flex;flex-direction:column;gap:6px}
+.account-fixed{margin:0;font-size:13px;font-weight:650;color:#344054;background:#f2f4f8;border-radius:8px;padding:6px 10px}
+button{border:0;border-radius:10px;padding:10px 12px;font:inherit;font-weight:650;cursor:pointer;background:#eaeef5;color:#182235}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:#2558d9;color:#fff}
+button.green{background:#12a150;color:#fff}
+button.red{background:#c4320a;color:#fff}
+button.wide{flex:1;width:100%;padding:12px}
+button.link{background:none;padding:4px 6px;color:#2558d9;font-weight:600;font-size:12px}
+button.link.big{font-size:20px;color:#475467}
+button.active{background:#fef0c7;color:#93370d}
+.row{display:flex;gap:8px}
+.controls button{flex:1}
+.incoming{background:#ecfdf3;border:1px solid #abefc6;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{border-color:#12b76a}}
+.caller{font-size:18px;font-weight:700;word-break:break-all}
+.contact{font-weight:650;color:#344054;text-align:center}
+.number-row{display:flex;align-items:center;gap:4px}
+.number{font-size:22px;text-align:center;letter-spacing:.5px;border:0;border-bottom:1px solid #e2e7ef;border-radius:0}
+.number:focus{outline:none;border-color:#2558d9}
+.call-info{text-align:center;font-size:12px;color:#475467;min-height:18px}
+#timer{font-variant-numeric:tabular-nums;font-weight:650}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{height:52px;font-size:20px;font-weight:600;background:#f2f4f8;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.pad button small{font-size:9px;letter-spacing:1.5px;color:#667085;font-weight:600}
+.pad button:active{background:#dfe5ee}
+.hint{text-align:center}
+.log{font-size:12px;color:#667085}
+.log pre{height:180px;overflow:auto;background:#101828;color:#d0d5dd;border-radius:10px;padding:10px;font:11px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:6px 0 0}

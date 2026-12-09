@@ -1,0 +1,32 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$DIALPAD_DOMAIN} {
+	encode zstd gzip
+
+	# SIP over WebSocket -> Asterisk (only listening on localhost)
+	@sipws path /ws
+	handle @sipws {
+		reverse_proxy {$ASTERISK_WS_UPSTREAM:127.0.0.1:8088}
+	}
+
+	handle {
+		root * /srv/web
+		file_server
+	}
+
+	header {
+		# Only our own pages and Zoho (all data centers) may embed the dialpad in an iframe.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self' blob:; img-src 'self' data:; frame-ancestors 'self' https://*.zoho.com https://*.zoho.eu https://*.zoho.in https://*.zoho.com.au https://*.zoho.jp https://*.zoho.sa https://*.zoho.uk https://*.zohocloud.ca https://*.zoho.com.cn https://*.zohosandbox.com"
+		Permissions-Policy "microphone=(self), camera=(), geolocation=()"
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	header /vendor/* Cache-Control "public, max-age=31536000, immutable"
+	@app not path /vendor/*
+	header @app Cache-Control "no-cache"
+}
