@@ -1,0 +1,34 @@
+# Production stack for a Linux host (AWS Lightsail Ubuntu).
+# Host networking: Asterisk needs the real interface for SIP/RTP behind Lightsail's 1:1 NAT,
+# and publishing 1000 UDP ports through Docker's proxy is slow and fragile.
+#   - Caddy:    :80/:443 public, TLS for the dialpad page + WSS proxy to Asterisk
+#   - Asterisk: 127.0.0.1:8088 (WebSocket, only reachable through Caddy), :5060/udp SIP, RTP range/udp
+services:
+  asterisk:
+    build: ./asterisk
+    network_mode: host
+    env_file: .env
+    volumes:
+      - ./config:/config:ro
+    restart: unless-stopped
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  caddy:
+    image: caddy:2.8-alpine
+    network_mode: host
+    env_file: .env
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./web:/srv/web:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  caddy_data:
+  caddy_config:
