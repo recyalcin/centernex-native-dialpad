@@ -43,8 +43,10 @@ Contacts için anlatılmıştır; Leads, Accounts ve Deals için aynı adımlar�
 3. Kaydedin.
 
 **Temsilci butona bastığında:**
-- Dialpad başka bir pencerede açıksa numara oraya gönderilir, arama hemen başlar ve yeni açılan sekme kendini kapatır.
-- Açık dialpad yoksa yeni sekme dialpad'e dönüşür ve giriş yapılınca aramayı başlatır.
+- Dialpad başka bir pencerede açıksa numara oraya yazılır (kişinin adıyla birlikte), yeni açılan sekme kendini kapatır. Temsilci dialpad'de **Call**'a basarak arar; isterse numarayı önce düzeltebilir.
+- Açık dialpad yoksa yeni sekme dialpad'e dönüşür ve numara içinde yazılı gelir.
+- En rahat kullanım: dialpad'i **Open dialpad window** ile küçük ayrı pencerede açıp Zoho'nun yanına koymak. Böylece butona basınca numara hemen yandaki pencerede görünür.
+- Butona basınca aramanın beklemeden başlaması istenirse URL'nin sonuna `&autocall=1` ekleyin.
 
 ## 3. Temsilci bilgisayarında ilk kurulum (bir kerelik)
 
