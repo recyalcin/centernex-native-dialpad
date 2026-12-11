@@ -195,8 +195,8 @@
           return;
         }
         channel.postMessage({ type: 'dial-ack', reqId: m.reqId });
-        log(`Click-to-call request for ${m.number}`);
-        requestDial(m.number, m.name, true);
+        log(`Click-to-call request for ${m.number}${m.autocall ? '' : ' (fill only)'}`);
+        requestDial(m.number, m.name, m.autocall === true);
       }
     };
   }
@@ -311,7 +311,7 @@
     }
     $('number').value = n;
     setContact(name || '');
-    if (!autocall) return;
+    if (!autocall) { $('number').focus(); return; }
     if (canCall()) placeCall();
     else pendingAutocall = true;
   }
